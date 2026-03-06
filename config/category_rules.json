@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {"category": "Bank Charges", "keywords": ["charge", "fee", "commission"]},
+    {"category": "Salary", "keywords": ["salary", "payroll", "wage"]},
+    {"category": "Rent", "keywords": ["rent", "landlord"]},
+    {"category": "Utilities", "keywords": ["electricity", "water", "internet", "utility"]},
+    {"category": "Transport", "keywords": ["uber", "bolt", "taxi", "fuel", "petrol"]},
+    {"category": "Food", "keywords": ["restaurant", "grocer", "supermarket", "takeaway"]},
+    {"category": "Transfer", "keywords": ["transfer", "eft", "imps", "rtgs", "payment"]}
+  ]
+}

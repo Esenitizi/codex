@@ -1,0 +1,51 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+dist/
+build/
+
+# App runtime artifacts
+uploads/
+outputs/
+*.log
+webapp.out.log
+webapp.err.log
+
+# Local installers / archives
+*.exe
+*.msi
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+*.7z
+
+# Financial source/output documents
+*.pdf
+*.xlsx
+*.xls
+*.csv

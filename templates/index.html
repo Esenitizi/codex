@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tizipdf</title>
+  <style>
+    :root {
+      --bg: #f7f2ea;
+      --card: #fffdf9;
+      --ink: #1f2a34;
+      --accent: #1e7a6a;
+      --danger: #b3261e;
+      --line: #d9ccba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top right, #efe2d1 0%, var(--bg) 45%, #f3f7f2 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(680px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(30, 43, 50, 0.12);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #4a5a66;
+    }
+    .hint {
+      font-size: .92rem;
+      margin-bottom: 20px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    input[type="file"] {
+      width: 100%;
+      border: 1px dashed #a89072;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff8ef;
+    }
+    button {
+      border: 0;
+      background: var(--accent);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: .98rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { filter: brightness(1.05); }
+    .error {
+      margin-bottom: 14px;
+      border: 1px solid #efc2bd;
+      background: #fdecea;
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: .92rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>tizipdf</h1>
+    <p>Upload a bank statement PDF and get an accounting-formatted Excel file.</p>
+    <p class="hint">Output columns: Date, Description, Category, Dr, Cr, Balance. Includes Category and Narration summaries.</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/convert" method="post" enctype="multipart/form-data">
+      <div class="field">
+        <input type="file" name="statement_pdf" accept=".pdf,application/pdf" required>
+      </div>
+      <button type="submit">Convert and Download Excel</button>
+    </form>
+  </main>
+</body>
+</html>
+
