@@ -1,44 +1,70 @@
 # tizipdf
 
-tizipdf converts bank statement PDFs into an Excel workbook with accounting-friendly columns:
+tizipdf converts bank statement PDFs into accounting-ready Excel files.
 
-- Date
-- Description
-- Category
-- Dr
-- Cr
-- Balance
+## Features
 
-It supports:
+- Input: text PDFs and scanned/image PDFs (OCR fallback)
+- Output columns: `Date`, `Description`, `Category`, `Dr`, `Cr`, `Balance`
+- Summary sheets:
+  - `Category Summary`
+  - `Narration Summary`
+- Web upload/download workflow for team use
 
-- Text-based statement PDFs (direct table extraction)
-- Scanned/image PDFs (OCR fallback)
+## Professional Local Environment
 
-It also creates summary sheets:
+This repo is set up for a lightweight but professional Python workflow:
 
-- Category Summary (totals by category)
-- Narration Summary (totals by description)
+- Isolated virtual environment (`.venv`)
+- Runtime dependencies in `requirements.txt`
+- Dev dependencies in `requirements-dev.txt`
+- Formatting/lint/test config in `pyproject.toml`
+- Cross-editor consistency via `.editorconfig`
+- One-click setup/run/check scripts
 
-## Setup
+## One-Time Setup
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-## Option 1: Run as Website (recommended)
+Run:
 
 ```powershell
-.\.venv\Scripts\python.exe webapp.py
+C:\Users\Admin\Desktop\Codex\install_tizipdf.bat
 ```
 
-Open in browser:
+This creates `.venv` and installs runtime + dev dependencies.
 
-- http://localhost:8000
+## Run Website
 
-Upload PDF -> download converted Excel.
+Run:
 
-## Option 2: Run as CLI
+```powershell
+C:\Users\Admin\Desktop\Codex\launch_tizipdf.bat
+```
+
+Open:
+
+- http://127.0.0.1:5050
+
+Stop server:
+
+```powershell
+C:\Users\Admin\Desktop\Codex\stop_tizipdf.bat
+```
+
+## Quality Check (before commit)
+
+Run:
+
+```powershell
+C:\Users\Admin\Desktop\Codex\check_tizipdf.bat
+```
+
+This runs:
+
+- `ruff check .`
+- `black --check .`
+- `pytest -q`
+
+## CLI Usage (optional)
 
 ```powershell
 .\.venv\Scripts\python.exe src\bank_statement_to_excel.py --pdf "C:\path\statement.pdf" --out "C:\path\statement.xlsx" --rules "config\category_rules.json"
@@ -46,7 +72,6 @@ Upload PDF -> download converted Excel.
 
 ## Notes
 
-- For best accuracy, use original downloadable eStatement PDFs.
-- OCR on scanned statements is supported, but some narration text can still need manual cleanup.
-- Edit `config/category_rules.json` to customize categories.
-
+- For best accuracy, use original downloadable bank statements where possible.
+- OCR on scanned statements is supported; some narration cleanup may still be needed depending on scan quality.
+- Category mapping can be tuned in `config/category_rules.json`.

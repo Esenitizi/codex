@@ -11,7 +11,6 @@ import pandas as pd
 import pdfplumber
 from dateutil import parser as date_parser
 
-
 TARGET_COLUMNS = ["Date", "Description", "Category", "Dr", "Cr", "Balance"]
 AMOUNT_PATTERN = re.compile(r"\(?-?\d[\d,]*\.\d{2}\)?-?")
 MMDD_PATTERN = re.compile(r"\b(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b")
@@ -77,7 +76,9 @@ def parse_date(value: str | None, fallback_year: int | None = None) -> pd.Timest
 
     try:
         default = datetime(fallback_year, 1, 1) if fallback_year else datetime.now()
-        return pd.Timestamp(date_parser.parse(text, dayfirst=False, fuzzy=True, default=default).date())
+        return pd.Timestamp(
+            date_parser.parse(text, dayfirst=False, fuzzy=True, default=default).date()
+        )
     except Exception:
         return None
 
@@ -86,7 +87,12 @@ def normalize_header(header: str) -> str:
     cleaned = re.sub(r"[^a-z]", "", header.lower())
     if "date" in cleaned:
         return "Date"
-    if "desc" in cleaned or "narration" in cleaned or "particular" in cleaned or "detail" in cleaned:
+    if (
+        "desc" in cleaned
+        or "narration" in cleaned
+        or "particular" in cleaned
+        or "detail" in cleaned
+    ):
         return "Description"
     if "balance" in cleaned:
         return "Balance"
@@ -324,6 +330,7 @@ def should_attach_continuation(line: str, previous_description: str) -> bool:
     }
     return previous_key in continuable
 
+
 def extract_rows_from_pdf_ocr(pdf_path: Path) -> list[dict]:
     try:
         import numpy as np
@@ -355,9 +362,7 @@ def extract_rows_from_pdf_ocr(pdf_path: Path) -> list[dict]:
                 continue
 
             if all_rows and should_attach_continuation(line, all_rows[-1]["Description"]):
-                all_rows[-1]["Description"] = clean_text(
-                    f"{all_rows[-1]['Description']} {line}"
-                )
+                all_rows[-1]["Description"] = clean_text(f"{all_rows[-1]['Description']} {line}")
 
     return all_rows
 
@@ -398,6 +403,7 @@ def clean_description(description: str) -> str:
     if len(text) < 3:
         return ""
     return text
+
 
 def amount_from_single_column(row: dict) -> tuple[Decimal | None, Decimal | None]:
     amount = parse_amount(row.get("Amount"))
@@ -557,9 +563,3 @@ def cli() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(cli())
-
-
-
-
-
-

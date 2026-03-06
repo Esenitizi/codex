@@ -49,3 +49,4 @@ webapp.err.log
 *.xlsx
 *.xls
 *.csv
+pytest-cache-files-*/

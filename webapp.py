@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import uuid
 from pathlib import Path
 
@@ -8,13 +9,14 @@ from werkzeug.utils import secure_filename
 
 from src.bank_statement_to_excel import run
 
-
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "uploads"
 OUTPUT_DIR = BASE_DIR / "outputs"
 DEFAULT_RULES = BASE_DIR / "config" / "category_rules.json"
 
 ALLOWED_EXTENSIONS = {".pdf"}
+APP_HOST = os.getenv("TIZIPDF_HOST", "127.0.0.1")
+APP_PORT = int(os.getenv("TIZIPDF_PORT", "5050"))
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 40 * 1024 * 1024  # 40MB
@@ -68,6 +70,4 @@ def convert():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
-
-
+    app.run(host=APP_HOST, port=APP_PORT, debug=False)
